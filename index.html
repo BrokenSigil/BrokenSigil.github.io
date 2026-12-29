@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ghostbait: a fake minimap for League streams</title>
+    <meta
+      name="description"
+      content="Ghostbait covers your League of Legends minimap on stream with a fake one, so ghosters learn nothing from it."
+    />
+    <meta name="robots" content="noindex" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#e8ebd9" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#11140f" media="(prefers-color-scheme: dark)" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; img-src 'self'; media-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="canonical" href="https://brokensigil.github.io/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Ghostbait" />
+    <meta property="og:description" content="A fake minimap for League of Legends streams." />
+    <meta property="og:url" content="https://brokensigil.github.io/" />
+    <meta property="og:image" content="https://brokensigil.github.io/share.jpg" />
+    <meta property="og:image:alt" content="The fake minimap with champions in their lanes" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="preload" href="bricolage.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+    <script src="video.js" type="module"></script>
+  </head>
+  <body>
+    <main>
+      <header class="intro">
+        <div class="pitch">
+          <h1>Ghostbait</h1>
+          <p class="lead">
+            Ghosters watch your stream to read your minimap. Ghostbait puts a fake one on top of it.
+          </p>
+          <p class="status">
+            Not out yet. I'm asking Riot about it first. It will be free and open source.
+          </p>
+        </div>
+        <figure>
+          <video
+            id="map"
+            width="720"
+            height="720"
+            poster="map.jpg"
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            aria-label="The fake minimap: champions farm their lanes, two of them recall, minion waves walk out, and enemies come and go in the fog"
+          >
+            <source src="map.webm" type="video/webm" />
+            <source src="map.mp4" type="video/mp4" />
+          </video>
+          <figcaption>
+            <span>The fake map, sped up a little. This match is made up.</span>
+            <button id="toggle" type="button" hidden>Pause</button>
+          </figcaption>
+        </figure>
+      </header>
+
+      <section aria-labelledby="how">
+        <h2 id="how">How it works</h2>
+        <div class="points">
+          <div>
+            <h3>It looks like your game</h3>
+            <p>
+              Same champions. When someone dies or a tower falls, it happens on the fake map too.
+            </p>
+          </div>
+          <div>
+            <h3>It plays its own game</h3>
+            <p>
+              Each champion does what that role usually does. Your Irelia farms top on stream while
+              you're ganking mid.
+            </p>
+          </div>
+          <div>
+            <h3>Only viewers see it</h3>
+            <p>
+              It's a Browser Source in OBS. Nothing changes in your game, and your own minimap stays
+              as it is.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="split" aria-labelledby="data">
+        <div>
+          <h2 id="data">What it can see</h2>
+          <p>
+            Ghostbait never knows where anyone is. The game data League shares on your PC doesn't
+            include positions, so there are no real ones to leak.
+          </p>
+        </div>
+        <dl>
+          <dt>Reads</dt>
+          <dd>League's own local game data: champions, roles, deaths, objectives and the clock</dd>
+          <dt>Downloads</dt>
+          <dd>
+            The champion list from Riot, and map icons, portraits and a font from CommunityDragon
+          </dd>
+          <dt>Never</dt>
+          <dd>Reads game memory, asks for your login, or uploads anything</dd>
+        </dl>
+      </section>
+    </main>
+
+    <footer>
+      <p>Made by <a href="https://github.com/BrokenSigil">BrokenSigil</a>.</p>
+      <p class="legal">
+        Ghostbait isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot
+        Games or anyone officially involved in producing or managing Riot Games properties. Riot
+        Games, and all associated properties are trademarks or registered trademarks of Riot Games,
+        Inc.
+      </p>
+    </footer>
+  </body>
+</html>
